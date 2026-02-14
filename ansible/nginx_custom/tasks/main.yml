@@ -1,0 +1,33 @@
+---
+# tasks file for nginx_custom
+
+- name: Install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+
+# BACKAND (vm_1)
+- name: Deploy backend nginx config
+  ansible.builtin.template:
+    src: backend.conf.j2
+    dest: /etc/nginx/sites-available/default
+  when: inventory_hostname == "vm-1"
+  notify: Reload nginx
+
+# BACKAND page
+- name: Deploy backend page
+  ansible.builtin.template:
+    src: index.j2
+    dest: /var/www/html/index.nginx-debian.html
+  when: inventory_hostname == "vm-1"
+  notify: Reload nginx
+
+# PROXY (vm_2)
+- name: Deploy proxy nginx config
+  ansible.builtin.template:
+    src: proxy.conf.j2
+    dest: /etc/nginx/sites-available/default
+  when: inventory_hostname == "vm-2"
+  notify: Reload nginx

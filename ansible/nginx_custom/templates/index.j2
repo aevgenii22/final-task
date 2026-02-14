@@ -1,0 +1,6 @@
+<body>
+ <center>
+  <b>Hello from {{ inventory_hostname }}!</b>
+  Groups: {{ group_names | join(', ') }}
+ </center>
+</body>

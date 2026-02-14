@@ -1,0 +1,17 @@
+---
+# tasks file for default_packages
+- name: Обновляем кэш
+  ansible.builtin.apt:
+    update_cache: true
+  when: ansible_distribution == "Debian"
+
+- name: Меняем имя
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}"
+
+- name: Установка программ
+  ansible.builtin.apt:
+    name: "{{ packages_to_install }}"
+    state: present
+  when: ansible_distribution == "Debian"
+

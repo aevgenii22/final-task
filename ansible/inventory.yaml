@@ -1,0 +1,16 @@
+---
+linux:
+  children:
+    nginx:
+      hosts:
+        vm-1:
+          ansible_host: 93.77.183.119
+        vm-2:
+          ansible_host: 62.84.112.191
+        vm-3:
+          ansible_host: 93.77.182.87
+  vars:
+    ansible_user: debian
+    ansible_become: true
+    connection_protocol: ssh
+    ansible_become_method: sudo

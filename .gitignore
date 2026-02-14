@@ -1,0 +1,14 @@
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+terraform_*.zip
+terraform
+
+#Ansible
+*.retry
+
+#OS
+.DS_Store
+.idea/
+.vscode/
